@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikola Tasić — Software Engineering Student</title>
+<meta name="description" content="Software developer portfolio — projects, tech stack, GitHub activity.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar" role="banner">
+  <div class="topbar__dots" aria-hidden="true">
+    <span class="dot dot--red"></span>
+    <span class="dot dot--yellow"></span>
+    <span class="dot dot--green"></span>
+  </div>
+  <div class="topbar__path">
+    <span class="topbar__path-muted">portfolio</span>
+    <span class="topbar__path-sep">/</span>
+    <span class="topbar__path-active" id="active-file-label">about.js</span>
+  </div>
+  <button class="topbar__menu-btn" id="menu-toggle" aria-label="Otvori navigaciju" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="layout">
+
+  <nav class="sidebar" id="sidebar" aria-label="Navigacija po sekcijama">
+    <div class="sidebar__label">EXPLORER</div>
+    <ul class="filetree">
+      <li><a href="#hero" class="filetree__item" data-file="index.html"><span class="filetree__icon filetree__icon--html"></span>index.html</a></li>
+      <li><a href="#about" class="filetree__item" data-file="about.js"><span class="filetree__icon filetree__icon--js"></span>about.js</a></li>
+      <li><a href="#skills" class="filetree__item" data-file="skills.json"><span class="filetree__icon filetree__icon--json"></span>skills.json</a></li>
+      <li><a href="#projects" class="filetree__item" data-file="projects/"><span class="filetree__icon filetree__icon--folder"></span>projects/</a></li>
+      <li><a href="#activity" class="filetree__item" data-file="activity.log"><span class="filetree__icon filetree__icon--log"></span>activity.log</a></li>
+      <li><a href="#contact" class="filetree__item" data-file="contact.md"><span class="filetree__icon filetree__icon--md"></span>contact.md</a></li>
+    </ul>
+
+    <div class="sidebar__footer">
+      <div class="sidebar__label">SOCIAL</div>
+      <ul class="social-links" id="social-links">
+        <li><a href="https://github.com/TazGee" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/nikolatasic2004" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:nikolatasic2004@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="content" id="content">
+
+    <section class="section hero" id="hero" aria-label="Uvod">
+      <div class="tabbar">
+        <div class="tab tab--active"><span class="tab__icon tab__icon--js"></span>hero.js<span class="tab__dot" aria-hidden="true"></span></div>
+      </div>
+      <div class="editor">
+        <div class="editor__gutter" aria-hidden="true">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+        </div>
+        <div class="editor__code">
+          <pre class="code-block"><code><span class="tok-comment">// hero.js</span>
+<span class="tok-keyword">const</span> <span class="tok-var">developer</span> <span class="tok-punct">=</span> <span class="tok-punct">{</span>
+  <span class="tok-prop">name</span><span class="tok-punct">:</span> <span class="tok-string">"Nikola Tasić"</span><span class="tok-punct">,</span>
+  <span class="tok-prop">role</span><span class="tok-punct">:</span> <span class="tok-string">"Software Engineering Student"</span><span class="tok-punct">,</span>
+  <span class="tok-prop">location</span><span class="tok-punct">:</span> <span class="tok-string">"Novi Sad, Serbia"</span><span class="tok-punct">,</span>
+  <span class="tok-prop">status</span><span class="tok-punct">:</span> <span class="tok-string" id="hero-typed"></span><span class="cursor" aria-hidden="true">▍</span>
+<span class="tok-punct">};</span></code></pre>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects">
+              <span aria-hidden="true">▸</span> Pogledaj projekte
+            </a>
+            <a class="btn btn--ghost" href="/cv.pdf" download>
+              <span aria-hidden="true">↓</span> Preuzmi CV
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-label="O meni">
+      <div class="tabbar">
+        <div class="tab tab--active"><span class="tab__icon tab__icon--js"></span>about.js<span class="tab__dot" aria-hidden="true"></span></div>
+      </div>
+      <div class="editor">
+        <div class="editor__gutter" aria-hidden="true">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+        </div>
+        <div class="editor__code editor__code--prose">
+          <p class="section-eyebrow"><span class="tok-comment">/** O meni */</span></p>
+          <h2 class="section-title">Ko sam ja</h2>
+          <p class="prose">
+            Student primenjenog softverskog inženjerstva na Fakultetu
+            Tehničkih Nauka u Novom Sadu. Četvrta godina osnovnih akademskih
+            studija. Učestvovao u razvoju projekata full stack web i 
+            Windows aplikacija za daljinsko upravljanje uredjajima, organizaciju
+            turnira za esports i upravljanje uredjajima u ekosistemu pametne kuće.
+          </p>
+          <p class="prose">
+            Trenutno nezaposlen, bez radnog iskustva.
+          </p>
+          <ul class="quick-facts">
+            <li><span class="quick-facts__key">years_experience</span><span class="quick-facts__val">No experience</span></li>
+            <li><span class="quick-facts__key">based_in</span><span class="quick-facts__val">Novi Sad, Serbia</span></li>
+            <li><span class="quick-facts__key">open_to</span><span class="quick-facts__val">Freelance / Full-time</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-label="Veštine i tehnologije">
+      <div class="tabbar">
+        <div class="tab tab--active"><span class="tab__icon tab__icon--json"></span>skills.json<span class="tab__dot" aria-hidden="true"></span></div>
+      </div>
+      <div class="editor">
+        <div class="editor__code editor__code--prose">
+          <p class="section-eyebrow"><span class="tok-comment">// tech stack</span></p>
+          <h2 class="section-title">Tehnologije i jezici</h2>
+          <div class="skills-groups" id="skills-groups">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-label="Projekti">
+      <div class="tabbar">
+        <div class="tab tab--active"><span class="tab__icon tab__icon--folder"></span>projects/<span class="tab__dot" aria-hidden="true"></span></div>
+      </div>
+      <div class="editor__code editor__code--prose">
+        <p class="section-eyebrow"><span class="tok-comment">// izabrani projekti</span></p>
+        <h2 class="section-title">Projekti</h2>
+        <div class="project-grid" id="project-grid">
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="activity" aria-label="GitHub aktivnost">
+      <div class="tabbar">
+        <div class="tab tab--active"><span class="tab__icon tab__icon--log"></span>activity.log<span class="tab__dot" aria-hidden="true"></span></div>
+      </div>
+      <div class="editor__code editor__code--prose">
+        <p class="section-eyebrow"><span class="tok-comment">// $ git log --author=you --all</span></p>
+        <h2 class="section-title">GitHub aktivnost</h2>
+
+        <div class="github-stats" id="github-stats">
+
+        </div>
+
+        <img
+          class="contrib-graph"
+          id="contrib-graph"
+          alt="GitHub contribution graf"
+          src=""
+          loading="lazy"
+        >
+
+        <ul class="commit-list" id="commit-list">
+          
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-label="Kontakt">
+      <div class="tabbar">
+        <div class="tab tab--active"><span class="tab__icon tab__icon--md"></span>contact.md<span class="tab__dot" aria-hidden="true"></span></div>
+      </div>
+      <div class="editor__code editor__code--prose">
+        <p class="section-eyebrow"><span class="tok-comment">## kontakt</span></p>
+        <h2 class="section-title">Hajde da razgovaramo</h2>
+        <p class="prose">
+          Otvoren sam za nove prilike, saradnju ili samo razmenu ideja.
+          Najlakše me je kontaktirati preko emaila.
+        </p>
+
+        <div class="terminal" role="group" aria-label="Kontakt terminal">
+          <div class="terminal__bar">
+            <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+            <span class="terminal__title">zsh — contact</span>
+          </div>
+          <div class="terminal__body">
+            <p><span class="prompt">$</span> whoami</p>
+            <p class="terminal__out">nikola-tasic</p>
+            <p><span class="prompt">$</span> cat contact.md</p>
+            <p class="terminal__out">
+              email:    <a href="mailto:nikolatasic2004@gmail.com">nikolatasic2004@gmail.com</a><br>
+              github:   <a href="https://github.com/TazGee" target="_blank" rel="noopener">github.com/TazGee</a><br>
+              linkedin: <a href="https://linkedin.com/in/nikolatasic2004" target="_blank" rel="noopener">linkedin.com/in/nikolatasic2004</a>
+            </p>
+            <p><span class="prompt">$</span> <span class="cursor" aria-hidden="true">▍</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        <span class="tok-comment">/* built with html, css &amp; js */</span>
+        &copy; <span id="year"></span> Nikola Tasić.
+      </p>
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
