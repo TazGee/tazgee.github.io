@@ -61,26 +61,31 @@
 
     <section class="hero" id="hero" aria-label="Uvod">
       <canvas class="hero__field" id="hero-field" aria-hidden="true"></canvas>
-      <div class="hero__text">
-        <h1 class="hero__name" aria-label="Nikola Tasić">
-          <span class="line" aria-hidden="true"><span>Nikola</span></span>
-          <span class="line" aria-hidden="true"><span>Tasić</span></span>
-        </h1>
-        <p class="hero__role enter" style="--i:3">Software Engineering Student<br><span>Novi Sad, Serbia</span></p>
-        <div class="hero__actions enter" style="--i:4">
-          <a class="btn btn--primary" href="#projects">Pogledaj projekte</a>
-          <a class="btn btn--ghost" href="/cv.pdf" download>Preuzmi CV</a>
+      <div class="hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__name" aria-label="Nikola Tasić">
+            <span class="line" aria-hidden="true"><span>Nikola</span></span>
+            <span class="line" aria-hidden="true"><span>Tasić</span></span>
+          </h1>
+          <p class="hero__role enter" style="--i:3">Software Engineering Student<br><span>Novi Sad, Serbia</span></p>
+          <div class="hero__actions enter" style="--i:4">
+            <a class="btn btn--primary" href="#projects">Pogledaj projekte</a>
+            <a class="btn btn--ghost" href="/cv.pdf" download>Preuzmi CV</a>
+          </div>
         </div>
-      </div>
-      <div class="split enter" style="--i:5">
-        <p class="split__file"><i class="file file--js"></i>hero.js</p>
-        <pre class="code"><code><span class="code__line"><b class="k">const</b> <b class="v">developer</b> = {</span>
+
+        <div class="window enter" style="--i:5">
+          <div class="window__bar" aria-hidden="true">
+            <i></i><i></i><i></i><span>hero.js</span>
+          </div>
+          <pre class="code"><code><span class="code__line"><b class="k">const</b> <b class="v">developer</b> = {</span>
 <span class="code__line">  <b class="p">name</b>: <b class="s">"Nikola Tasić"</b>,</span>
 <span class="code__line">  <b class="p">role</b>: <b class="s">"Software Engineering Student"</b>,</span>
 <span class="code__line">  <b class="p">location</b>: <b class="s">"Novi Sad, Serbia"</b>,</span>
 <span class="code__line">  <b class="p">open_to</b>: [<b class="s">"Freelance"</b>, <b class="s">"Full-time"</b>],</span>
 <span class="code__line">  <b class="p">status</b>: <b class="s" id="hero-typed">"open to new opportunities"</b><i class="cursor" aria-hidden="true"></i></span>
 <span class="code__line">};</span></code></pre>
+        </div>
       </div>
     </section>
 
