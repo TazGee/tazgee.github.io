@@ -3,7 +3,6 @@ const USE_LIVE_GITHUB_DATA = true;
 
 const HERO_STATUS_MESSAGES = [
   "building things for the web",
-  "open to new opportunities",
   "learning something new daily",
 ];
 
