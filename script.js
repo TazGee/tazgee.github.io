@@ -97,47 +97,48 @@ function reveal(node, delay = 0) {
   node.style.setProperty("--d", `${delay}ms`);
   revealObserver.observe(node);
 }
-document.querySelectorAll(".reveal").forEach((node) => reveal(node));
+document.querySelectorAll(".reveal").forEach((node) => revealObserver.observe(node));
 
-/* ---------- Navigacija ---------- */
-const topbar = document.querySelector(".topbar");
-const menuToggle = $("menu-toggle");
-const navLinks = [...document.querySelectorAll(".nav a")];
-const navMarker = $("nav-marker");
+/* ---------- Navigacija: explorer i tabovi prate otvoreni "fajl" ---------- */
+const navs = [...document.querySelectorAll(".tree, .tabs")];
+const sections = [...document.querySelectorAll("main > section")];
+let activeId = "";
 
-function setMenu(open) {
-  topbar.classList.toggle("is-open", open);
-  menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "Zatvori navigaciju" : "Otvori navigaciju");
+function moveMarker(nav) {
+  const link = nav.querySelector(".is-active");
+  if (!link) return;
+  const marker = nav.querySelector(".marker");
+  marker.style.transform = `translate(${link.offsetLeft}px, ${link.offsetTop}px)`;
+  marker.style.width = `${link.offsetWidth}px`;
+  marker.style.height = `${link.offsetHeight}px`;
 }
-menuToggle.addEventListener("click", () => setMenu(!topbar.classList.contains("is-open")));
-navLinks.forEach((link) => link.addEventListener("click", () => setMenu(false)));
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && topbar.classList.contains("is-open")) {
-    setMenu(false);
-    menuToggle.focus();
-  }
-});
+
+function setActive(id) {
+  if (id === activeId) return;
+  activeId = id;
+  navs.forEach((nav) => {
+    nav.querySelectorAll("a").forEach((link) => {
+      const active = link.hash === `#${id}`;
+      link.classList.toggle("is-active", active);
+      if (!active) return link.removeAttribute("aria-current");
+      link.setAttribute("aria-current", "true");
+      document.querySelectorAll(".active-file").forEach((node) => (node.textContent = link.dataset.file));
+      // Na telefonu se traka sa tabovima sama pomera do aktivnog taba
+      nav.scrollTo({ left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2, behavior: reducedMotion ? "auto" : "smooth" });
+    });
+    moveMarker(nav);
+  });
+}
 
 function updateNav() {
   const max = document.documentElement.scrollHeight - innerHeight;
-  topbar.classList.toggle("is-scrolled", scrollY > 8);
   $("progress").style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
-
-  let active = null;
-  navLinks.forEach((link) => {
-    const top = document.querySelector(link.hash).getBoundingClientRect().top;
-    if (top < innerHeight * 0.4) active = link;
+  let current = sections[0];
+  sections.forEach((section) => {
+    if (section.getBoundingClientRect().top < innerHeight * 0.4) current = section;
   });
-  if (max > 0 && scrollY >= max - 2) active = navLinks.at(-1);
-
-  navLinks.forEach((link) => {
-    link.classList.toggle("is-active", link === active);
-    if (link === active) link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
-  });
-  navMarker.style.opacity = active ? 1 : 0;
-  if (active) navMarker.style.transform = `translateX(${active.offsetLeft}px) scaleX(${active.offsetWidth})`;
+  if (max > 0 && scrollY >= max - 2) current = sections.at(-1);
+  setActive(current.id);
 }
 let navQueued = false;
 function queueNavUpdate() {
@@ -149,9 +150,35 @@ function queueNavUpdate() {
   });
 }
 addEventListener("scroll", queueNavUpdate, { passive: true });
-addEventListener("resize", queueNavUpdate);
-document.fonts?.ready.then(updateNav);
+addEventListener("resize", () => {
+  queueNavUpdate();
+  navs.forEach(moveMarker);
+});
+document.fonts?.ready.then(() => navs.forEach(moveMarker));
 updateNav();
+
+/* ---------- Brojevi linija ---------- */
+const LINE_HEIGHT = 28; // isto kao .gutter span u style.css
+const gutterObserver = new ResizeObserver((entries) => {
+  entries.forEach(({ target }) => {
+    const count = Math.floor(target.clientHeight / LINE_HEIGHT);
+    while (target.childElementCount > count) target.lastElementChild.remove();
+    while (target.childElementCount < count) target.append(el("span", "", String(target.childElementCount + 1)));
+  });
+});
+document.querySelectorAll(".gutter").forEach((gutter) => gutterObserver.observe(gutter));
+
+// Broj linije pored kursora se osvetli i upiše u statusnu traku
+let currentLine = null;
+document.querySelector("main").addEventListener("pointermove", (e) => {
+  const gutter = e.target.closest(".section")?.querySelector(".gutter");
+  const line = gutter?.children[Math.floor((e.clientY - gutter.getBoundingClientRect().top) / LINE_HEIGHT)];
+  if (!line || line === currentLine) return;
+  currentLine?.classList.remove("is-current");
+  line.classList.add("is-current");
+  $("status-line").textContent = line.textContent;
+  currentLine = line;
+});
 
 /* ---------- Kucanje statusa u hero sekciji ---------- */
 function typeLoop(node, messages, { typeSpeed = 55, deleteSpeed = 28, pause = 2200 } = {}) {
@@ -246,7 +273,7 @@ dotField($("hero-field"));
 /* ---------- Tehnologije ---------- */
 SKILLS.forEach((group) => {
   const list = el("ul", "tag-list", ...group.items.map((item) => el("li", "tag", item)));
-  const row = el("div", "skills-group", el("h3", "skills-group__title", group.category), list);
+  const row = el("div", "skills-group", el("h3", "skills-group__title", `"${group.category}"`), list);
   $("skills-groups").append(row);
   reveal(row);
 });
@@ -336,6 +363,7 @@ async function renderCommitList(events) {
       return el(
         "li",
         "",
+        el("span", "commit-list__hash", (payload.head || "").slice(0, 7)),
         el("span", "commit-list__repo", repo.name.split("/")[1]),
         el("span", "commit-list__msg", message.split("\n")[0]),
         el("span", "commit-list__date", date)
@@ -390,7 +418,7 @@ loadGitHubData();
 $("copy-mail").addEventListener("click", async (e) => {
   const button = e.currentTarget;
   try {
-    await navigator.clipboard.writeText(document.querySelector(".contact__mail").textContent);
+    await navigator.clipboard.writeText($("mail").textContent);
     button.textContent = "Kopirano";
   } catch {
     button.textContent = "Kopiranje nije uspelo";
