@@ -18,7 +18,7 @@ const SKILLS = [
   },
   {
     category: "backend",
-    items: [".NET", "Node.js", "Express", "MySQL", "REST APIs"],
+    items: [".NET", "Entity Framework", "Node.js", "Express", "MySQL", "MariaDB", "Redis", "REST APIs"],
   },
   {
     category: "tools",
