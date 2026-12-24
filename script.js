@@ -131,7 +131,6 @@ function setActive(id) {
 
 function updateNav() {
   const max = document.documentElement.scrollHeight - innerHeight;
-  $("progress").style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
   let current = sections[0];
   sections.forEach((section) => {
     if (section.getBoundingClientRect().top < innerHeight * 0.4) current = section;
